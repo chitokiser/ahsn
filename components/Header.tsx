@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LogIn, LogOut, Menu, QrCode, Settings, X } from "lucide-react";
+import { Download, LogIn, LogOut, Menu, QrCode, Settings, X } from "lucide-react";
 import { useApp } from "./Providers";
+import { usePwa } from "./PwaInstall";
 import Logo from "./Logo";
 import { NAV_ITEMS } from "./nav";
 
 export default function Header() {
   const { flags, user, login, logout, openCard } = useApp();
+  const pwa = usePwa();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const items = NAV_ITEMS.filter((n) => n.enabled(flags));
@@ -44,6 +46,11 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {pwa.canShowButton && (
+            <button onClick={pwa.openInstall} className="hidden items-center gap-1.5 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-navy-800 hover:bg-slate-50 md:flex" title="홈 화면·바탕화면에 앱으로 설치">
+              <Download size={16} /> 앱 설치
+            </button>
+          )}
           {flags.membershipCard && (
             <button onClick={openCard} className="hidden items-center gap-1.5 rounded-md border border-gold-500 px-3 py-1.5 text-sm font-semibold text-gold-600 hover:bg-gold-50 sm:flex">
               <QrCode size={16} /> 회원증
@@ -75,6 +82,11 @@ export default function Header() {
             <Link href="/admin" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-md px-3 py-3 text-sm text-slate-500 hover:bg-slate-50">
               <Settings size={16} /> 관리자
             </Link>
+            {pwa.canShowButton && (
+              <button onClick={() => { setOpen(false); pwa.openInstall(); }} className="flex items-center gap-2 rounded-md px-3 py-3 text-left text-[15px] font-semibold text-navy-800 hover:bg-navy-50">
+                <Download size={18} /> 앱 설치 (홈 화면에 추가)
+              </button>
+            )}
             <div className="mt-2 border-t border-slate-100 pt-3">
               {user ? (
                 <button onClick={() => { logout(); setOpen(false); }} className="btn-outline w-full">로그아웃 ({user.name})</button>

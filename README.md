@@ -71,6 +71,17 @@ Next.js는 `public/` 폴더만 웹에 제공하므로, 로고를 바꿀 때는 `
 - 분류·검색, 대표 기사, 기사 상세(`?article=ID`), 공유, 소개 업체 정보(전화·BestClub 결제 링크).
 - 좋아요·댓글·날씨/환율 위젯은 넣지 않았다.
 
+## 앱 설치 (PWA 하이브리드, 2026-12-01)
+
+- 앱 정보: `app/manifest.ts` → `/manifest.webmanifest` (이름 "한상 북부", 남색 테마, 아이콘 `public/icons/`, 바로가기: 매거진·회원사·공동구매).
+- 서비스 워커: `public/sw.js` — 화면은 네트워크 우선(끊기면 저장본 → `public/offline.html`), `/_next/static`·`/images`·`/icons` 는 저장본 우선. **다른 도메인(Firebase·구글 로그인·기사 이미지)과 GET 아닌 요청은 건드리지 않아 로그인·DB는 항상 실시간.** 캐시 구조를 바꾸면 `VERSION` 을 올린다.
+- 설치 UI: `components/PwaInstall.tsx` (`PwaProvider`, `usePwa`)
+  - 안드로이드 크롬·PC 크롬/엣지: [앱 설치] → 브라우저 설치 창
+  - 아이폰 사파리: "공유 → 홈 화면에 추가" 안내
+  - 잘로·카카오톡 등 앱 안 브라우저: 크롬으로 열기(안드로이드)·사파리로 열기 안내, 주소 복사
+  - 헤더 [앱 설치] 버튼(PC), 모바일 메뉴 항목, 모바일 첫 방문 4초 뒤 하단 배너(닫으면 7일간 숨김). 앱으로 실행 중이면 모두 숨김.
+- 아이콘을 바꿀 때는 `public/images/logo.png` 로 `public/icons/` 4개(192·512·maskable-512·apple-touch-icon)를 다시 만든다.
+
 ## 마스코트
 
 - 원본 `images/mascot.png` (흰 배경). 웹용 투명 PNG: `public/images/mascot-tiger.png`(호랑이만), `public/images/mascot.png`(전체 장면).
