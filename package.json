@@ -9,13 +9,15 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "next": "15.5.29",
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
+    "firebase": "^11.10.0",
     "lucide-react": "^0.460.0",
-    "qrcode.react": "^4.2.0"
+    "next": "15.5.29",
+    "qrcode.react": "^4.2.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.16.10",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, BadgePercent, CalendarDays, FileText, Megaphone, QrCode, ShoppingCart } from "lucide-react";
 import { useApp } from "@/components/Providers";
 import { Badge, Countdown, ProgressBar, SectionTitle } from "@/components/ui";
+import Mascot from "@/components/Mascot";
 import { EVENTS, GROUP_BUYS, INDUSTRIES, MEMBERS, NOTICES, REGIONS } from "@/lib/data";
 
 export default function HomePage() {
@@ -22,6 +23,12 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-800 text-white">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border-[40px] border-gold-500/10" />
+        {/* 마스코트 (데스크톱: 오른쪽) */}
+        <div className="pointer-events-none absolute bottom-8 right-[max(1.5rem,calc((100vw-1200px)/2))] hidden lg:block">
+          <div className="flex h-[320px] w-[320px] items-end justify-center overflow-hidden rounded-full bg-gradient-to-b from-gold-100 to-white shadow-2xl ring-8 ring-gold-500/20">
+            <Mascot size={300} />
+          </div>
+        </div>
         <div className="container-page relative py-14 md:py-20">
           <p className="text-sm font-semibold tracking-wide text-gold-500">ASIAN FEDERATION OF KOREAN BUSINESSES IN VIETNAM · NORTHERN CHAPTER</p>
           <h1 className="mt-3 max-w-2xl text-[28px] font-bold leading-snug md:text-[40px]">
@@ -39,6 +46,13 @@ export default function HomePage() {
             <Link href="/join" className="btn-outline border-white/40 bg-transparent text-white hover:border-white">
               입회 안내
             </Link>
+          </div>
+          {/* 마스코트 (모바일·태블릿: 버튼 아래) */}
+          <div className="mt-6 flex items-end gap-3 lg:hidden">
+            <div className="flex h-28 w-28 shrink-0 items-end justify-center overflow-hidden rounded-full bg-gradient-to-b from-gold-100 to-white ring-4 ring-gold-500/30">
+              <Mascot size={104} />
+            </div>
+            <p className="pb-2 text-sm font-semibold text-gold-100">함께 가요, 북부 한상!</p>
           </div>
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6 text-center">
             <div><dt className="text-xs text-navy-100">회원사</dt><dd className="text-2xl font-bold">{MEMBERS.length}</dd></div>

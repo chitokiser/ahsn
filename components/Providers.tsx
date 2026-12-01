@@ -1,17 +1,33 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import { DEFAULT_FLAGS, type FlagKey, type Flags } from "@/lib/flags";
-import { DEMO_USER } from "@/lib/data";
+import { getFirebaseAuth } from "@/lib/firebase";
 import MembershipCardModal from "./MembershipCardModal";
 
-type User = typeof DEMO_USER | null;
+// 로그인 사용자 (Firebase Auth — BestClub 계정과 같은 계정).
+// 협회 회원 정보(회사·직함·회원번호 등)는 DB 연결 후 채운다. 그 전에는 비어 있다.
+export type AppUser = {
+  uid: string;
+  email: string;
+  name: string;
+  photoURL?: string;
+  company?: string;
+  title?: string;
+  grade?: "정회원" | "준회원";
+  memberNo?: string;
+  validUntil?: string;
+};
+type User = AppUser | null;
 
 type AppState = {
   flags: Flags;
   setFlag: (k: FlagKey, v: boolean) => void;
   setAllFlags: (f: Flags) => void;
   user: User;
+  authReady: boolean;
   login: () => void;
   logout: () => void;
   openCard: () => void;
@@ -21,7 +37,6 @@ type AppState = {
 const AppContext = createContext<AppState | null>(null);
 
 const FLAG_KEY = "ahn.flags.v1";
-const USER_KEY = "ahn.user.v1";
 
 function safeGet<T>(key: string): T | null {
   try {
@@ -43,14 +58,40 @@ function safeSet(key: string, value: unknown) {
 export function Providers({ children }: { children: React.ReactNode }) {
   const [flags, setFlags] = useState<Flags>(DEFAULT_FLAGS);
   const [user, setUser] = useState<User>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
   const [cardOpen, setCardOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     const f = safeGet<Flags>(FLAG_KEY);
     if (f) setFlags({ ...DEFAULT_FLAGS, ...f });
-    const u = safeGet<typeof DEMO_USER>(USER_KEY);
-    if (u) setUser(u);
+    // 예전 데모 로그인 저장값 정리
+    safeSet("ahn.user.v1", null);
+  }, []);
+
+  // Firebase 로그인 상태를 따라간다 (새로고침해도 유지)
+  useEffect(() => {
+    let unsub = () => {};
+    try {
+      unsub = onAuthStateChanged(getFirebaseAuth(), (fbUser) => {
+        setUser(
+          fbUser
+            ? {
+                uid: fbUser.uid,
+                email: fbUser.email || "",
+                name: fbUser.displayName || (fbUser.email ? fbUser.email.split("@")[0] : "회원"),
+                photoURL: fbUser.photoURL || undefined,
+              }
+            : null
+        );
+        setAuthReady(true);
+      });
+    } catch {
+      setAuthReady(true);
+    }
+    return () => unsub();
   }, []);
 
   const setFlag = useCallback((k: FlagKey, v: boolean) => {
@@ -71,22 +112,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
     window.setTimeout(() => setToastMsg(null), 2600);
   }, []);
 
+  // 로그인 화면으로 이동 (로그인 후 지금 보던 화면으로 돌아온다)
   const login = useCallback(() => {
-    setUser(DEMO_USER);
-    safeSet(USER_KEY, DEMO_USER);
-    toast(`${DEMO_USER.name} 대표님, 환영합니다.`);
-  }, [toast]);
+    setCardOpen(false);
+    const next = pathname && pathname !== "/login" ? `?next=${encodeURIComponent(pathname)}` : "";
+    router.push(`/login${next}`);
+  }, [pathname, router]);
 
-  const logout = useCallback(() => {
-    setUser(null);
-    safeSet(USER_KEY, null);
-    toast("로그아웃되었습니다.");
+  const logout = useCallback(async () => {
+    try {
+      await signOut(getFirebaseAuth());
+      toast("로그아웃되었습니다.");
+    } catch {
+      toast("로그아웃 중 오류가 발생했습니다.");
+    }
   }, [toast]);
 
   const openCard = useCallback(() => setCardOpen(true), []);
 
   return (
-    <AppContext.Provider value={{ flags, setFlag, setAllFlags, user, login, logout, openCard, toast }}>
+    <AppContext.Provider value={{ flags, setFlag, setAllFlags, user, authReady, login, logout, openCard, toast }}>
       {children}
       <MembershipCardModal open={cardOpen} onClose={() => setCardOpen(false)} />
       {toastMsg && (

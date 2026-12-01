@@ -58,8 +58,14 @@ export default function MembershipCardModal({ open, onClose }: { open: boolean; 
           <div className="py-6 text-center">
             <p className="mb-4 text-sm text-slate-600">회원증은 로그인한 정회원에게만 발급됩니다.</p>
             <button onClick={login} className="btn-primary w-full">
-              데모 회원으로 로그인
+              로그인
             </button>
+          </div>
+        ) : !user.memberNo ? (
+          <div className="py-6 text-center">
+            <p className="text-sm font-semibold text-navy-800">{user.name}님, 로그인되었습니다.</p>
+            <p className="mt-2 text-sm text-slate-600">모바일 회원증은 협회 정회원 승인 후 발급됩니다.</p>
+            <a href="/join" className="btn-primary mt-4 inline-flex w-full justify-center">입회 신청하기</a>
           </div>
         ) : (
           <>

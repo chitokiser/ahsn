@@ -50,8 +50,8 @@ export default function Header() {
             </button>
           )}
           {user ? (
-            <button onClick={logout} className="hidden items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 sm:flex">
-              <LogOut size={16} /> {user.name}
+            <button onClick={logout} title={`${user.email} · 로그아웃`} className="hidden max-w-[180px] items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 sm:flex">
+              <LogOut size={16} className="shrink-0" /> <span className="truncate">{user.name}</span>
             </button>
           ) : (
             <button onClick={login} className="hidden items-center gap-1.5 rounded-md bg-navy-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-navy-700 sm:flex">
@@ -79,7 +79,7 @@ export default function Header() {
               {user ? (
                 <button onClick={() => { logout(); setOpen(false); }} className="btn-outline w-full">로그아웃 ({user.name})</button>
               ) : (
-                <button onClick={() => { login(); setOpen(false); }} className="btn-primary w-full">데모 회원 로그인</button>
+                <button onClick={() => { login(); setOpen(false); }} className="btn-primary w-full">로그인 / 회원가입</button>
               )}
             </div>
           </nav>
