@@ -65,7 +65,7 @@ export default function MembershipCardModal({ open, onClose }: { open: boolean; 
           <>
             <div className="overflow-hidden rounded-xl bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900 p-5 text-white">
               <div className="flex items-center gap-3">
-                <Logo size={40} className="rounded-full bg-white/10" />
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white"><Logo size={32} /></span>
                 <div className="leading-tight">
                   <p className="text-[11px] text-gold-100">Asian Federation of Korean Businesses in Vietnam</p>
                   <p className="text-sm font-semibold">아시아한상 베트남총연합회 북부지부</p>

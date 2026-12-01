@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | 아시아한상 북부지부",
   },
   description: "하노이·박닌·하이퐁·타이응우옌 한상 기업이 함께 성장하는 실용 비즈니스 플랫폼",
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/favicon.png", apple: "/images/logo.png" },
 };
 
 export const viewport: Viewport = {

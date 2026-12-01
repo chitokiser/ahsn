@@ -16,7 +16,7 @@ export default function AboutPage() {
         {/* 인사말 */}
         <section id="greeting" className="grid gap-6 md:grid-cols-[220px_1fr]">
           <div className="card flex flex-col items-center justify-center text-center">
-            <Logo size={96} />
+            <Logo size={110} />
             <p className="mt-3 text-sm font-bold text-navy-800">지부장 홍길동</p>
             <p className="text-xs text-slate-500">(인사말 작성자 정보 입력 예정)</p>
           </div>

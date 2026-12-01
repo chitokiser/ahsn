@@ -13,8 +13,16 @@ npm run build && npm start
 
 ## 로고 넣기
 
-`public/images/logo.png` 에 협회 로고를 넣으면 헤더·푸터·회원증·파비콘에 자동 적용됩니다.
-파일이 없으면 임시 엠블럼(韓商)이 표시됩니다. 다른 파일명/형식이면 `components/Logo.tsx` 의 `LOGO_SRC` 를 수정하세요.
+원본 로고(`images/logo.png`)에서 만든 웹용 파일이 `public/images/` 에 있습니다.
+
+| 파일 | 용도 |
+|---|---|
+| `logo.png` | 심볼만 (정사각형, 투명 배경) — 모바일 헤더, 회원증, 앱 아이콘 |
+| `logo-full.png` | 가로형 워드마크 (투명 배경) — 데스크톱 헤더 |
+| `logo-full-white.png` | 글자를 흰색으로 바꾼 워드마크 — 푸터 등 어두운 배경 |
+| `favicon.png` | 64px 파비콘 |
+
+Next.js는 `public/` 폴더만 웹에 제공하므로, 로고를 바꿀 때는 `public/images/` 의 파일을 교체하세요.
 
 정관 PDF는 `public/docs/bylaws.pdf` 에 넣으면 /about 에서 열람·다운로드됩니다.
 

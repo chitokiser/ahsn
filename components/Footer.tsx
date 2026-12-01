@@ -6,10 +6,7 @@ export default function Footer() {
     <footer className="mt-16 bg-navy-900 pb-24 pt-10 text-navy-100 lg:pb-10">
       <div className="container-page grid gap-8 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2.5">
-            <Logo size={36} />
-            <p className="font-bold text-white">아시아한상 베트남총연합회 북부지부</p>
-          </div>
+          <Logo variant="full-white" size={52} />
           <p className="mt-3 text-sm leading-relaxed text-navy-100/80">
             하노이·박닌·하이퐁·타이응우옌 한상 기업이 함께 성장하는 실용 비즈니스 플랫폼
           </p>

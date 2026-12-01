@@ -17,9 +17,10 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <Logo size={38} />
-          <span className="min-w-0 leading-tight">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)} aria-label="홈">
+          <Logo variant="full" size={44} className="hidden xl:block" />
+          <Logo size={40} className="xl:hidden" />
+          <span className="min-w-0 leading-tight xl:hidden">
             <span className="block truncate text-[15px] font-bold text-navy-800">아시아한상 북부지부</span>
             <span className="block truncate text-[10.5px] text-slate-500">Korean Businesses in Vietnam · Northern Chapter</span>
           </span>
